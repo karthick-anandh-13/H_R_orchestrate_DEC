@@ -1,0 +1,7 @@
+{
+  "dataset_directory": "dataset",
+  "output_file": "output.csv",
+  "evidence_cutoff_field": "as_of",
+  "allocation_policy": "confirmed_evidence_only",
+  "peer_ads_fundable": false
+}

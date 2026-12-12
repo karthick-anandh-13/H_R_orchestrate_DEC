@@ -1,0 +1,37 @@
+# Generated submission files
+code.zip
+output.csv
+log.txt
+
+# Dataset files and archives
+dataset/
+dataset_for_review.zip
+decision_engine_inputs.zip
+
+# Temporary diagnostics and audit files
+PROJECT_DIAGNOSTICS.txt
+UNALLOCATED_AUDIT.csv
+SAMPLE_PLANS_FULL.txt
+contribution_search.txt
+
+# Temporary inspection scripts
+check_unallocated.py
+clean_dataset.py
+export_samples.py
+inspect_ad_limits.py
+inspect_downloaded_limits.py
+inspect_samples.py
+investigate_missing_data.py
+scan_databases.py
+split_samples.py
+verify_limits.py
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated execution traces
+code/traces/*.jsonl
+
+# Generated execution traces
+code/traces/*.jsonl
