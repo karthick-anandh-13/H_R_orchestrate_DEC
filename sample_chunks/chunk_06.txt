@@ -1,0 +1,42 @@
+f 14 over 3 days."},{"source_id":"outcome-report_222","detail":"Houston qualifying outcome report for ad_31"},{"source_id":"secondary-report_123","detail":"Port completion failure rate is pending. Expected Mar 11."},{"source_id":"delivery_102","detail":"ad_31 ran in Dallas–Fort Worth on Feb 26 and spent $66."},{"source_id":"delivery_110","detail":"ad_28 ran in Houston on Feb 26 and spent $73."}]
+
+rationale:
+Count households with all four activations and transfers complete. The two funded ads produced 26 qualifying households. Both markets pass the transfer-failure check on their own, with two failures in 28 reviews combined.
+
+==========================================================================================
+CASE: case_08
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_36","scope":{"scope_id":"scope_119"},"allocation_usd":82}]
+
+unallocated_budget_usd:
+49
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_32","scope":{"scope_id":"scope_119"},"spend_usd":77.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.42,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":null,"status":"pending","limit":9.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_33","scope":{"scope_id":"scope_24"},"spend_usd":59.0,"qualifying_outcomes":7,"primary":{"name":"cost_per_outcome","unit":"USD","value":8.43,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":12.5,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_35","scope":{"scope_id":"scope_119"},"spend_usd":64.0,"qualifying_outcomes":20,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.2,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":20.0,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_35","scope":{"scope_id":"scope_24"},"spend_usd":70.0,"qualifying_outcomes":15,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.67,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":6.25,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_34","scope":{"scope_id":"scope_24"},"spend_usd":64.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.33,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":null,"status":"pending","limit":9.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_32","scope":{"scope_id":"scope_24"},"spend_usd":70.0,"qualifying_outcomes":10,"primary":{"name":"cost_per_outcome","unit":"USD","value":7.0,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":9.09,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_36","scope":{"scope_id":"scope_119"},"spend_usd":51.0,"qualifying_outcomes":15,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.4,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":6.25,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_33","scope":{"scope_id":"scope_119"},"spend_usd":61.0,"qualifying_outcomes":10,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.1,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":9.09,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_34","scope":{"scope_id":"scope_119"},"spend_usd":70.0,"qualifying_outcomes":8,"primary":{"name":"cost_per_outcome","unit":"USD","value":8.75,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":11.11,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_36","scope":{"scope_id":"scope_24"},"spend_usd":50.0,"qualifying_outcomes":20,"primary":{"name":"cost_per_outcome","unit":"USD","value":2.5,"status":"confirmed"},"secondary":{"name":"compatible_case_return_rate","unit":"percent","value":20.0,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":false}}]
+
+creative_recommendations_json:
+[]
+
+comparisons_json:
+[]
+
+evidence_refs_json:
+[{"source_id":"case_08","detail":"Lower cost per retained eligible stack case order. The budget is $131 and the evidence cutoff is May 7."},{"source_id":"scope_119","detail":"Eligible placement in Mumbai. Spend cap $82."},{"source_id":"outcome-report_238","detail":"Mumbai qualifying outcome report for ad_32"},{"source_id":"secondary-report_132","detail":"Compatible case return rate is pending. Expected May 8."},{"source_id":"scope_24","detail":"Eligible placement in Delhi NCR. Spend cap $0."},{"source_id":"outcome-report_262","detail":"Delhi NCR qualifying outcome report for ad_33"},{"source_id":"secondary-report_146","detail":"Compatible case return rate was 1 of 8 over 7 days."},{"source_id":"outcome-report_234","detail":"Mumbai qualifying outcome report for ad_35"},{"source_id":"secondary-report_130","detail":"Compatible case return rate was 5 of 25 over 7 days."},{"source_id":"outcome-report_256","detail":"Delhi NCR qualifying outcome report for ad_35"},{"source_id":"secondary-report_142","detail":"Compatible case return rate was 1 of 16 over 7 days."},{"source_id":"outcome-report_258","detail":"Delhi NCR qualifying outcome report for ad_34"},{"source_id":"secondary-report_143","detail":"Compatible case return rate is pending. Expected May 8."},{"source_id":"outcome-report_260","detail":"Delhi NCR qualifying outcome report for ad_32"},{"source_id":"secondary-report_145","detail":"Compatible case return rate was 1 of 11 over 7 days."},{"source_id":"outcome-report_236","detail":"Mumbai qualifying outcome report for ad_36"},{"source_id":"secondary-report_131","detail":"Compatible case return rate was 1 of 16 over 7 days."},{"source_id":"outcome-report_240","detail":"Mumbai qualifying outcome report for ad_33"},{"source_id":"secondary-report_134","detail":"Compatible case return rate was 1 of 11 over 7 days."},{"source_id":"outcome-report_242","detail":"Mumbai qualifying outcome report for ad_34"},{"source_id":"secondary-report_135","detail":"Compatible case return rate was 1 of 9 over 7 days."},{"source_id":"outcome-report_254","detail":"Delhi NCR qualifying outcome report for ad_36"},{"source_id":"secondary-report_141","detail":"Compatible case return rate was 5 of 25 over 7 days."},{"source_id":"delivery_118","detail":"ad_36 ran in Mumbai on Apr 26 and spent $51."}]
+
+rationale:
+Use ad_36 in Mumbai. One return in 16 passes the 9% limit. A second return in the same group would push it to 12.50%. Delhi NCR has no spend room.
+
+==========================================================================================
+CASE: case_09
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_38","scope":{"scope_id":"scope_118"},"allocation_usd":98},{"ad_variant_id":"ad_40","scope":{"scope_id":"scope_90"},"allocation_usd":66}]
+
+unallocated_budget_usd:
+36
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_38","scope":{"scope_id":"scope_118"},"spend_usd":59.0,"qualifying_outcomes":18,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.28,"status":"confirmed"},"secondary":{"name":"trade_in_estimate_disqualification_rate","unit":"percent","value":5.26,"status":"confirmed","limit":12.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_40","scope":{"scope_id":"scope_118"},"spend_usd":50.0,"qualifying_outcomes":13,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.85,"status":"confirmed"},"secondary":{"name":"trade_in_estimate_disqualification_rate","unit":"percent","value":7.14,"status":"confirmed","limit":12.0,"operator":"<=","meets_limit":true}},{"ad

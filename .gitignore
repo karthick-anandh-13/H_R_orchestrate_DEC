@@ -1,10 +1,8 @@
 # Generated submission files
 code.zip
-output.csv
 log.txt
 
-# Dataset files and archives
-dataset/
+# Dataset archives (keep actual dataset folder)
 dataset_for_review.zip
 decision_engine_inputs.zip
 
@@ -30,8 +28,25 @@ verify_limits.py
 __pycache__/
 *.py[cod]
 
-# Generated execution traces
-code/traces/*.jsonl
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 
 # Generated execution traces
 code/traces/*.jsonl
+
+# Local SQLite ETL/EDA outputs and audit logs
+artifacts/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

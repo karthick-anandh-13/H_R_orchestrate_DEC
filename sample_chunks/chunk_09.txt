@@ -1,0 +1,41 @@
+75},{"ad_variant_id":"ad_53","scope":{"scope_id":"scope_46"},"allocation_usd":50}]
+
+unallocated_budget_usd:
+0
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_51","scope":{"scope_id":"scope_46"},"spend_usd":58.0,"qualifying_outcomes":19,"primary":{"name":"net_value","unit":"USD","value":436.0,"status":"confirmed"},"secondary":{"name":"playset_return_rate","unit":"percent","value":17.39,"status":"confirmed","limit":13.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_53","scope":{"scope_id":"scope_46"},"spend_usd":73.0,"qualifying_outcomes":16,"primary":{"name":"net_value","unit":"USD","value":343.0,"status":"confirmed"},"secondary":{"name":"playset_return_rate","unit":"percent","value":5.88,"status":"confirmed","limit":13.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_50","scope":{"scope_id":"scope_46"},"spend_usd":58.0,"qualifying_outcomes":8,"primary":{"name":"net_value","unit":"USD","value":150.0,"status":"confirmed"},"secondary":{"name":"playset_return_rate","unit":"percent","value":11.11,"status":"confirmed","limit":13.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_53","scope":{"scope_id":"scope_101"},"spend_usd":61.0,"qualifying_outcomes":15,"primary":{"name":"net_value","unit":"USD","value":329.0,"status":"confirmed"},"secondary":{"name":"playset_return_rate","unit":"percent","value":6.25,"status":"confirmed","limit":13.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_52","scope":{"scope_id":"scope_101"},"spend_usd":72.0,"qualifying_outcomes":13,"primary":{"name":"net_value","unit":"USD","value":266.0,"status":"confirmed"},"secondary":{"name":"playset_return_rate","unit":"percent","value":null,"status":"pending","limit":13.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_50","scope":{"scope_id":"scope_101"},"spend_usd":76.0,"qualifying_outcomes":8,"primary":{"name":"net_value","unit":"USD","value":132.0,"status":"confirmed"},"secondary":{"name":"playset_return_rate","unit":"percent","value":11.11,"status":"confirmed","limit":13.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_52","scope":{"scope_id":"scope_46"},"spend_usd":80.0,"qualifying_outcomes":12,"primary":{"name":"net_value","unit":"USD","value":232.0,"status":"confirmed"},"secondary":{"name":"playset_return_rate","unit":"percent","value":null,"status":"pending","limit":13.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_51","scope":{"scope_id":"scope_101"},"spend_usd":76.0,"qualifying_outcomes":18,"primary":{"name":"net_value","unit":"USD","value":392.0,"status":"confirmed"},"secondary":{"name":"playset_return_rate","unit":"percent","value":18.18,"status":"confirmed","limit":13.0,"operator":"<=","meets_limit":false}}]
+
+creative_recommendations_json:
+[]
+
+comparisons_json:
+[]
+
+evidence_refs_json:
+[{"source_id":"case_12","detail":"Maximize net value from retained eligible playset order. The budget is $125 and the evidence cutoff is Dec 16."},{"source_id":"scope_46","detail":"Eligible placement in the Northeast. Spend cap $89."},{"source_id":"outcome-report_370","detail":"Northeast qualifying outcome report for ad_51"},{"source_id":"secondary-report_206","detail":"Playset return rate was 4 of 23 over 3 days."},{"source_id":"outcome-report_372","detail":"Northeast qualifying outcome report for ad_53"},{"source_id":"secondary-report_207","detail":"Playset return rate was 1 of 17 over 3 days."},{"source_id":"outcome-report_376","detail":"Northeast qualifying outcome report for ad_50"},{"source_id":"secondary-report_210","detail":"Playset return rate was 1 of 9 over 3 days."},{"source_id":"scope_101","detail":"Eligible placement in the Midwest. Spend cap $75."},{"source_id":"outcome-report_388","detail":"Midwest qualifying outcome report for ad_53"},{"source_id":"secondary-report_216","detail":"Playset return rate was 1 of 16 over 3 days."},{"source_id":"outcome-report_390","detail":"Midwest qualifying outcome report for ad_52"},{"source_id":"secondary-report_217","detail":"Playset return rate is pending. Expected Dec 17."},{"source_id":"outcome-report_392","detail":"Midwest qualifying outcome report for ad_50"},{"source_id":"secondary-report_219","detail":"Playset return rate was 1 of 9 over 3 days."},{"source_id":"outcome-report_374","detail":"Northeast qualifying outcome report for ad_52"},{"source_id":"secondary-report_208","detail":"Playset return rate is pending. Expected Dec 17."},{"source_id":"outcome-report_386","detail":"Midwest qualifying outcome report for ad_51"},{"source_id":"secondary-report_215","detail":"Playset return rate was 4 of 22 over 3 days."},{"source_id":"delivery_194","detail":"ad_53 ran in the Midwest on Dec 4 and spent $61."},{"source_id":"delivery_186","detail":"ad_53 ran in the Northeast on Dec 3 and spent $73."}]
+
+rationale:
+Book the Midwest first. It produced less total net value than the Northeast, but more per dollar of spend ($5.39 versus $4.70).
+
+==========================================================================================
+CASE: case_13
+==========================================================================================
+
+allocations_json:
+[]
+
+unallocated_budget_usd:
+200
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_57","scope":{"scope_id":"scope_105"},"spend_usd":75.0,"qualifying_outcomes":16,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.69,"status":"confirmed"},"secondary":{"name":"qualified_demo_no_show_rate","unit":"percent","value":25.0,"status":"confirmed","limit":15.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_56","scope":{"scope_id":"scope_105"},"spend_usd":65.0,"qualifying_outcomes":8,"primary":{"name":"cost_per_outcome","unit":"USD","value":8.12,"status":"confirmed"},"secondary":{"name":"qualified_demo_no_show_rate","unit":"percent","value":null,"status":"pending","limit":15.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_54","scope":{"scope_id":"scope_25"},"spend_usd":79.0,"qualifying_outcomes":14,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.64,"status":"confirmed"},"secondary":{"name":"qualified_demo_no_show_rate","unit":"percent","value":null,"status":"pending","limit":15.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_56","scope":{"scope_id":"scope_25"},"spend_usd":72.0,"qualifying_outcomes":9,"primary":{"name":"cost_per_outcome","unit":"USD","value":8.0,"status":"confirmed"},"secondary":{"name":"qualified_demo_no_show_rate","unit":"percent","value":null,"status":"pending","limit":15.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_57","scope":{"scope_id":"scope_25"},"spend_usd":55.0,"qualifying_outcomes":7,"primary":{"name":"cost_per_outcome","unit":"USD","value":7.86,"status":"confirmed"},"secondary":{"name":"qualified_demo_no_show_rate","unit":"percent","value":null,"status":"pending","limit":15.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_55","scope":{"scope_id":"scope_105"},"spend_usd":77.0,"qualifying_outcomes":13,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.92,"status":"confirmed"},"secondary":{"name":"qualified_demo_no_show_rate","unit":"percent","value":28.57,"status":"confirmed","limit":15.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_54","scope":{"scope_id":"scope_105"},"spend_usd":60.0,"qualifying_outcomes":7,"primary":{"name":"cost_per_outcome","unit":"USD","value":8.57,"status":"confirmed"},"secondary":{"name":"qualified_demo_no_show_rate","unit":"percent","value":25.0,"status":"confirmed","limit":15.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_55","scope":{"scope_id":"scope_25"},"spend_usd":79.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.58,"status":"confirmed"},"secondary":{"name":"qualified_demo_no_show_rate","unit":"percent","value":null,"status":"pending","limit":15.0,"operator":"<=","meets_limit":null}}]
+
+creative_recommendations_json:
+[]
+
+comparisons_json:
+[]
+
+evidence_refs_json:
+[{"source_id":"case_13","detail":"Lower cost per attended qualified 

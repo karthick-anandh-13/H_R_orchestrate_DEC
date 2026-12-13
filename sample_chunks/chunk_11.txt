@@ -1,0 +1,42 @@
+ce_id":"secondary-report_242","detail":"Two-channel publish success rate was 19 of 23 over 3 days."},{"source_id":"outcome-report_436","detail":"US Eastern qualifying outcome report for ad_60"},{"source_id":"secondary-report_243","detail":"Two-channel publish success rate was 16 of 17 over 3 days."},{"source_id":"outcome-report_462","detail":"US Pacific qualifying outcome report for ad_61"},{"source_id":"secondary-report_258","detail":"Two-channel publish success rate was 7 of 8 over 3 days."},{"source_id":"delivery_228","detail":"ad_59 ran in US Pacific on Mar 19 and spent $73."},{"source_id":"delivery_218","detail":"ad_60 ran in US Eastern on Mar 21 and spent $69."},{"source_id":"delivery_227","detail":"ad_58 ran in US Pacific on Mar 20. $62 spent, 7,909 impressions, 130 clicks."}]
+
+rationale:
+Pacific ad_58 has 20 verified publishes, but its 80% review rate misses the 89% floor. Use ad_59 in the Pacific at 17 of 18 and ad_60 in the East at 16 of 17.
+
+==========================================================================================
+CASE: case_15
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_63","scope":{"scope_id":"scope_99"},"allocation_usd":70}]
+
+unallocated_budget_usd:
+101
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_66","scope":{"scope_id":"scope_99"},"spend_usd":79.0,"qualifying_outcomes":22,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.59,"status":"confirmed"},"secondary":{"name":"first_session_eligibility_rejection_rate","unit":"percent","value":18.52,"status":"confirmed","limit":5.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_65","scope":{"scope_id":"scope_99"},"spend_usd":64.0,"qualifying_outcomes":16,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.0,"status":"confirmed"},"secondary":{"name":"first_session_eligibility_rejection_rate","unit":"percent","value":null,"status":"pending","limit":5.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_65","scope":{"scope_id":"scope_73"},"spend_usd":68.0,"qualifying_outcomes":19,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.58,"status":"confirmed"},"secondary":{"name":"first_session_eligibility_rejection_rate","unit":"percent","value":5.0,"status":"confirmed","limit":5.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_64","scope":{"scope_id":"scope_99"},"spend_usd":82.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.83,"status":"confirmed"},"secondary":{"name":"first_session_eligibility_rejection_rate","unit":"percent","value":7.69,"status":"confirmed","limit":5.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_64","scope":{"scope_id":"scope_73"},"spend_usd":54.0,"qualifying_outcomes":21,"primary":{"name":"cost_per_outcome","unit":"USD","value":2.57,"status":"confirmed"},"secondary":{"name":"first_session_eligibility_rejection_rate","unit":"percent","value":19.23,"status":"confirmed","limit":5.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_66","scope":{"scope_id":"scope_73"},"spend_usd":80.0,"qualifying_outcomes":16,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.0,"status":"confirmed"},"secondary":{"name":"first_session_eligibility_rejection_rate","unit":"percent","value":null,"status":"pending","limit":5.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_63","scope":{"scope_id":"scope_73"},"spend_usd":74.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.17,"status":"confirmed"},"secondary":{"name":"first_session_eligibility_rejection_rate","unit":"percent","value":7.69,"status":"confirmed","limit":5.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_63","scope":{"scope_id":"scope_99"},"spend_usd":62.0,"qualifying_outcomes":18,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.44,"status":"confirmed"},"secondary":{"name":"first_session_eligibility_rejection_rate","unit":"percent","value":4.0,"status":"confirmed","limit":5.0,"operator":"<=","meets_limit":true}}]
+
+creative_recommendations_json:
+[]
+
+comparisons_json:
+[]
+
+evidence_refs_json:
+[{"source_id":"case_15","detail":"Lower cost per eligible attributed first app open. The budget is $171 and the evidence cutoff is Sep 20."},{"source_id":"scope_99","detail":"Eligible placement in designated area B. Spend cap $70."},{"source_id":"outcome-report_490","detail":"designated area B qualifying outcome report for ad_66"},{"source_id":"secondary-report_273","detail":"First session eligibility rejection rate was 5 of 27 over 3 days."},{"source_id":"outcome-report_494","detail":"designated area B qualifying outcome report for ad_65"},{"source_id":"secondary-report_275","detail":"First session eligibility rejection rate is pending. Expected Sep 21."},{"source_id":"scope_73","detail":"Eligible placement in designated area A. Spend cap $0."},{"source_id":"outcome-report_476","detail":"designated area A qualifying outcome report for ad_65"},{"source_id":"secondary-report_265","detail":"First session eligibility rejection rate was 1 of 20 over 3 days."},{"source_id":"outcome-report_496","detail":"designated area B qualifying outcome report for ad_64"},{"source_id":"secondary-report_277","detail":"First session eligibility rejection rate was 1 of 13 over 3 days."},{"source_id":"outcome-report_474","detail":"designated area A qualifying outcome report for ad_64"},{"source_id":"secondary-report_264","detail":"First session eligibility rejection rate was 5 of 26 over 3 days."},{"source_id":"outcome-report_478","detail":"designated area A qualifying outcome report for ad_66"},{"source_id":"secondary-report_266","detail":"First session eligibility rejection rate is pending. Expected Sep 21."},{"source_id":"outcome-report_480","detail":"designated area A qualifying outcome report for ad_63"},{"source_id":"secondary-report_268","detail":"First session eligibility rejection rate was 1 of 13 over 3 days."},{"source_id":"outcome-report_492","detail":"designated area B qualifying outcome report for ad_63"},{"source_id":"secondary-report_274","detail":"First session eligibility rejection rate was 1 of 25 over 3 days."},{"source_id":"delivery_246","detail":"ad_63 ran in designated area B on Sep 9 and spent $62."},{"source_id":"delivery_249","detail":"ad_64 ran in designated area B on Sep 8. $61 spent, 9,225 impressions, 177 clicks."}]
+
+rationale:
+Use ad_63 for area B. It had one rejected session out of 25. Ad_64’s 30 first opens came from an ineligible audience, and area A has a zero spend cap.
+
+==========================================================================================
+CASE: case_16
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_69","scope":{"scope_id":"scope_93"},"allocation_usd":30},{"ad_variant_id":"ad_70","scope":{"scope_id":"scope_121"},"allocation_usd":89},{"ad_variant_id":"ad_70","scope":{"scope_id":"scope_93"},"allocation_usd":45}]
+
+unallocated_budget_usd:
+36
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_67","scope":{"scope_id":"scope_93"},"spend_usd":52.0,"qualifying_outcomes":13,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.0,"status":"confirmed"},"secondary":{"name":"multipack_stock_cancellation_rate","unit":"percent","value":null,"status":"pending","limit":10.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_67","scope":{"scope_id":"scope_121"},"spend_usd":59.0,"qualifying_outcomes":20,"primary":{"name":"cost_per_outcome","unit":"USD","value":2.95,"status":"confirmed"},"secondary":{"name":"multipack_stock_cancellation_rate","unit":"percent","value":20.0,"status":"confirmed","limit":10.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_69","scope":{"scope_id":"scope_121"},"spend_usd":61.0,"qualifying_outcomes":14,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.36,"status":"confirmed"},"secondary":{"name":"multipack_st

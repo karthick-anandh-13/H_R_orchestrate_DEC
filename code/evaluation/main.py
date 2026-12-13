@@ -3,6 +3,7 @@
 import csv
 import importlib.util
 import json
+import re
 import sqlite3
 import sys
 from collections import defaultdict
@@ -14,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "dataset"
 OUT = ROOT / "output.csv"
 REPORT = Path(__file__).resolve().parent / "evaluation.md"
+TRACE = ROOT / "code" / "traces" / "scored_run.jsonl"
 EXPECTED = [
     "case_id",
     "allocations_json",
@@ -82,6 +84,202 @@ def latest_limit(scope_id, ad_id, cutoff, limits):
         ),
         default=None,
     )
+
+
+def report_authority(report):
+    status = str(
+        report.get("status")
+        or report.get("confirmation_status")
+        or ""
+    ).casefold()
+    definition = " ".join(
+        str(report.get(field) or "")
+        for field in (
+            "measurement_definition",
+            "report_type",
+            "definition",
+            "authority",
+            "evidence_authority",
+        )
+    ).casefold()
+    if status in {"pending", "provisional", "unconfirmed", "operational"}:
+        return 0
+    if re.search(
+        r"\b(?:operational|dashboard|pending|provisional|unconfirmed|"
+        r"unsettled|not final|estimate|forecast|model checks)\b",
+        definition,
+    ):
+        return 0
+    if (
+        report.get("signed") in (1, True, "1", "true", "yes")
+        or re.search(r"\b(?:signed|reconciliation|reconciled|audited)\b", definition)
+    ):
+        return 3
+    if re.search(r"\b(?:final|settled|confirmed|verified)\b", definition):
+        return 2
+    return 1
+
+
+def report_window_days(report):
+    value = number(report.get("window_days"))
+    if value is not None:
+        return int(value)
+    text = " ".join(
+        str(report.get(field) or "")
+        for field in (
+            "measurement_definition",
+            "report_type",
+            "definition",
+        )
+    )
+    match = re.search(r"\b(\d+|seven|fourteen|thirty)[ -]?day\b", text, re.I)
+    if not match:
+        return None
+    token = match.group(1).casefold()
+    return int(token) if token.isdigit() else {
+        "seven": 7,
+        "fourteen": 14,
+        "thirty": 30,
+    }.get(token)
+
+
+def requested_window_days(question, secondary=False):
+    if secondary:
+        for sentence in re.split(r"(?<=[.!?])\s+", question):
+            if re.search(
+                r"\b(?:return|rejection|substitution|uninstall|failure|"
+                r"no-show|cancellation|refund)\b",
+                sentence,
+                re.I,
+            ):
+                match = re.search(
+                    r"\b(\d+|seven|fourteen|thirty)[ -]?day\b",
+                    sentence,
+                    re.I,
+                )
+                if match:
+                    token = match.group(1).casefold()
+                    return int(token) if token.isdigit() else {
+                        "seven": 7,
+                        "fourteen": 14,
+                        "thirty": 30,
+                    }.get(token)
+        return None
+    if re.search(r"\b(?:signed|latest|authoritative)\b", question, re.I):
+        for sentence in re.split(r"(?<=[.!?])\s+", question):
+            if re.search(
+                r"\b(?:reconciliation|measurement window|outcome window)\b",
+                sentence,
+                re.I,
+            ):
+                match = re.search(
+                    r"\b(\d+|seven|fourteen|thirty)[ -]?day\b",
+                    sentence,
+                    re.I,
+                )
+                if match:
+                    token = match.group(1).casefold()
+                    return int(token) if token.isdigit() else {
+                        "seven": 7,
+                        "fourteen": 14,
+                        "thirty": 30,
+                    }.get(token)
+    return None
+
+
+def request_minimum(question):
+    match = re.search(
+        r"\b(?:require(?:s|d)?\s+)?(?:at least|minimum of)\s+"
+        r"(\d+)\s+confirmed\s+(?:qualifying\s+)?outcomes?\b",
+        question,
+        re.I,
+    )
+    return int(match.group(1)) if match else None
+
+
+def request_allows_one(question):
+    return bool(
+        re.search(
+            r"\b(?:at most|only|just)\s+one\b.{0,100}"
+            r"\b(?:block|booking|placement|reservation|slot)\b",
+            question,
+            re.I,
+        )
+        or re.search(
+            r"\b(?:run|take|book|reserve|buy|choose|select|commit|has|have)\b"
+            r".{0,50}\b(?:only\s+|just\s+)?one(?:\s+more)?\b.{0,90}"
+            r"\b(?:block|booking|placement|reservation|slot)\b",
+            question,
+            re.I,
+        )
+    )
+
+
+def referenced_outcome_count(
+    request,
+    scope_id,
+    ad_id,
+    evidence_ids,
+    deliveries,
+    outcomes_by_delivery,
+):
+    required_window = requested_window_days(request.get("question", ""))
+    total = 0
+    for delivery in deliveries:
+        if (
+            delivery.get("scope_id") != scope_id
+            or delivery.get("ad_id") != ad_id
+            or not on_or_before(
+                delivery.get("delivery_date"),
+                request.get("as_of"),
+            )
+        ):
+            continue
+        reports = [
+            report
+            for report in outcomes_by_delivery.get(
+                delivery.get("delivery_id"),
+                [],
+            )
+            if (
+                report.get("report_id") in evidence_ids
+                and report.get("event") == request.get("success_event")
+                and report.get("stage") == "outcome"
+                and on_or_before(
+                    report.get("reported_on"),
+                    request.get("as_of"),
+                )
+                and (
+                    not required_window
+                    or report_window_days(report) == required_window
+                )
+            )
+        ]
+        report = max(
+            reports,
+            key=lambda item: (
+                report_authority(item),
+                item.get("reported_on") or "",
+                item.get("report_id") or "",
+            ),
+            default=None,
+        )
+        if (
+            report is None
+            or report_authority(report) == 0
+            or (
+                report.get("settles_on")
+                and not on_or_before(
+                    report.get("settles_on"),
+                    request.get("as_of"),
+                )
+            )
+        ):
+            continue
+        count = number(report.get("count"))
+        if count is not None and count >= 0 and count.is_integer():
+            total += int(count)
+    return total
 
 
 def historic_outcome_rate(request, scope_id, ad_id, deliveries, outcomes):
@@ -258,6 +456,12 @@ def main():
 
     scopes_by_id = {item["scope_id"]: item for item in scopes}
     ads_by_id = {item["ad_id"]: item for item in ads}
+    outcomes_by_delivery = defaultdict(list)
+    for report in outcomes:
+        outcomes_by_delivery[report.get("delivery_id")].append(report)
+    outcomes_by_id = {item.get("report_id"): item for item in outcomes}
+    secondary_by_id = {item.get("report_id"): item for item in secondary}
+    limits_by_id = {item.get("limit_id"): item for item in limits}
     source_ids = set(request_by_id)
     source_ids.update(item["scope_id"] for item in scopes)
     source_ids.update(item["ad_id"] for item in ads)
@@ -267,6 +471,12 @@ def main():
     source_ids.update(item["segment_report_id"] for item in videos)
     source_ids.update(item["comparison_id"] for item in comparisons)
     source_ids.update(item["limit_id"] for item in limits)
+    brief_directory = DATA / "campaign_briefs"
+    if brief_directory.exists():
+        source_ids.update(
+            path.relative_to(ROOT).as_posix()
+            for path in brief_directory.glob("*.md")
+        )
 
     errors_by_case = defaultdict(list)
     seen = set()
@@ -314,6 +524,29 @@ def main():
         allocations = parsed["allocations_json"]
         metrics = parsed["decision_metrics_json"]
         evidence = parsed["evidence_refs_json"]
+        evidence_ids = {
+            item.get("source_id")
+            for item in evidence
+            if isinstance(item, dict)
+        }
+        if request_allows_one(request.get("question", "")) and len(allocations) > 1:
+            errors.append("request permits at most one booking or block")
+        deadline = request.get("decision_deadline")
+        if allocations and deadline:
+            try:
+                deadline_valid = (
+                    re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(deadline))
+                    and re.fullmatch(
+                        r"\d{4}-\d{2}-\d{2}",
+                        str(request.get("as_of") or ""),
+                    )
+                    and str(request.get("as_of"))[:10] <= str(deadline)[:10]
+                )
+            except TypeError:
+                deadline_valid = False
+            if not deadline_valid:
+                errors.append("allocation is not feasible by the request deadline")
+        minimum = request_minimum(request.get("question", ""))
         spent = 0.0
         spent_by_scope = defaultdict(float)
         used_pairs = set()
@@ -386,6 +619,77 @@ def main():
                     errors.append(
                         f"allocation violates the active creative restriction: {pair}"
                     )
+                if request.get("objective") == "net_value":
+                    financial = metric.get("financial_evaluation", {})
+                    projection = metric.get("projection", {})
+                    if (
+                        financial.get("status") != "confirmed"
+                        or number(
+                            financial.get("net_unit_contribution_usd")
+                        ) is None
+                        or number(projection.get("whole_outcomes")) is None
+                        or number(projection.get("whole_outcomes")) <= 0
+                        or number(projection.get("net_value_usd")) is None
+                        or number(projection.get("net_value_usd")) <= 0
+                    ):
+                        errors.append(
+                            f"net-value allocation lacks positive supported economics: {pair}"
+                        )
+                    if financial.get("source_type") == "signed_ad_limit_contribution":
+                        financial_source = financial.get("source_id")
+                        source = limits_by_id.get(financial_source)
+                        signed_match = re.search(
+                            r"signed account finance terms[^.]*\."
+                            r"\s*contribution is\s*\$\s*(-?\d+(?:\.\d+)?)"
+                            r"\s*per qualifying order",
+                            str((source or {}).get("reason") or ""),
+                            re.I,
+                        )
+                        if (
+                            source is None
+                            or financial_source not in evidence_ids
+                            or source.get("scope_id") != scope_id
+                            or source.get("ad_id") != ad_id
+                            or not on_or_before(
+                                source.get("effective_on"),
+                                request.get("as_of"),
+                            )
+                            or not on_or_before(
+                                source.get("reported_on"),
+                                request.get("as_of"),
+                            )
+                            or "not approved"
+                            in str(source.get("reason") or "").casefold()
+                            or signed_match is None
+                            or number(
+                                financial.get("base_contribution_usd")
+                            ) is None
+                            or abs(
+                                float(signed_match.group(1))
+                                - number(
+                                    financial.get(
+                                        "base_contribution_usd"
+                                    )
+                                )
+                            ) > 0.001
+                        ):
+                            errors.append(
+                                f"signed financial evidence is invalid or absent: {pair}"
+                            )
+            if minimum is not None:
+                confirmed_count = referenced_outcome_count(
+                    request,
+                    scope_id,
+                    ad_id,
+                    evidence_ids,
+                    deliveries,
+                    outcomes_by_delivery,
+                )
+                if confirmed_count < minimum:
+                    errors.append(
+                        f"confirmed outcomes {confirmed_count} do not meet "
+                        f"request minimum {minimum}: {pair}"
+                    )
 
             limit = latest_limit(
                 scope_id,
@@ -441,6 +745,46 @@ def main():
                 errors.append(f"evidence reference has no supporting detail: {source_id}")
             else:
                 totals["evidence_refs"] += 1
+                outcome = outcomes_by_id.get(source_id)
+                secondary_report = secondary_by_id.get(source_id)
+                if outcome is not None:
+                    if not on_or_before(
+                        outcome.get("reported_on"),
+                        request.get("as_of"),
+                    ):
+                        errors.append(
+                            f"outcome evidence was published after cutoff: {source_id}"
+                        )
+                    required_window = requested_window_days(
+                        request.get("question", "")
+                    )
+                    if (
+                        required_window is not None
+                        and report_window_days(outcome) != required_window
+                    ):
+                        errors.append(
+                            f"outcome evidence has the wrong measurement window: {source_id}"
+                        )
+                if secondary_report is not None:
+                    if not on_or_before(
+                        secondary_report.get("reported_on"),
+                        request.get("as_of"),
+                    ):
+                        errors.append(
+                            f"secondary evidence was published after cutoff: {source_id}"
+                        )
+                    required_window = requested_window_days(
+                        request.get("question", ""),
+                        secondary=True,
+                    )
+                    if (
+                        required_window is not None
+                        and report_window_days(secondary_report)
+                        != required_window
+                    ):
+                        errors.append(
+                            f"secondary evidence has the wrong measurement window: {source_id}"
+                        )
 
         for metric in metrics:
             secondary_metric = metric.get("secondary", {})
@@ -474,6 +818,142 @@ def main():
         elif unallocated == 0:
             totals["fully_allocated"] += 1
 
+    trace_by_id = {}
+    trace_errors = defaultdict(list)
+    if not TRACE.exists():
+        raise SystemExit(f"Scored agent trace is missing: {TRACE}")
+    with TRACE.open(encoding="utf-8-sig") as file:
+        for line_number, line in enumerate(file, start=1):
+            try:
+                trace = json.loads(line)
+            except json.JSONDecodeError:
+                trace_errors[f"trace_line_{line_number}"].append(
+                    "invalid JSON in scored agent trace"
+                )
+                continue
+            case_id = trace.get("case_id")
+            if not case_id:
+                trace_errors[f"trace_line_{line_number}"].append(
+                    "scored agent trace has no case_id"
+                )
+                continue
+            if case_id in trace_by_id:
+                trace_errors[case_id].append("duplicate agent workflow trace")
+            trace_by_id[case_id] = trace
+
+    required_stages = {
+        "request_understanding",
+        "initial_evidence_assessment",
+        "dynamic_tool_selection",
+        "evidence_retrieval",
+        "evidence_verification",
+        "investigation",
+        "decision_proposal",
+        "deterministic_policy_enforcement",
+        "independent_decision_validation",
+        "final_output_generation",
+    }
+    output_by_id = {row.get("case_id"): row for row in output}
+    for case_id, request in request_by_id.items():
+        trace = trace_by_id.get(case_id)
+        if trace is None:
+            trace_errors[case_id].append("missing agent workflow trace")
+            continue
+        workflow = trace.get("agent_workflow")
+        if not isinstance(workflow, dict):
+            trace_errors[case_id].append("missing structured agent workflow")
+            continue
+        calls = workflow.get("tool_calls")
+        if not isinstance(calls, list) or len(calls) > 12:
+            trace_errors[case_id].append(
+                "agent tool-call list is invalid or exceeds 12 calls"
+            )
+            continue
+        names = [call.get("name") for call in calls]
+        if any(not name for name in names) or len(names) != len(set(names)):
+            trace_errors[case_id].append(
+                "agent workflow contains missing or duplicate tool calls"
+            )
+        selected = workflow.get("tool_selection", {}).get("selected", [])
+        if names != selected:
+            trace_errors[case_id].append(
+                "selected tools do not match the recorded tool-call sequence"
+            )
+        for call in calls:
+            if call.get("status") in ("error", "timeout", "not_run"):
+                trace_errors[case_id].append(
+                    f"agent tool did not complete: {call.get('name')} "
+                    f"({call.get('status')})"
+                )
+            for source_id in call.get("source_ids", []):
+                if source_id not in source_ids:
+                    trace_errors[case_id].append(
+                        f"agent tool cites an unknown source ID: {source_id}"
+                    )
+
+        stage_status = workflow.get("stage_status", {})
+        if set(stage_status) != required_stages or any(
+            status not in ("completed", "completed_with_gaps")
+            for status in stage_status.values()
+        ):
+            trace_errors[case_id].append(
+                "agent workflow stages are missing or incomplete"
+            )
+        validations = workflow.get("validation", {})
+        if (
+            validations.get("budget_scope", {}).get("status") != "passed"
+            or validations.get("evidence", {}).get("status") != "passed"
+        ):
+            trace_errors[case_id].append(
+                "independent budget/scope or evidence validation did not pass"
+            )
+        row = output_by_id.get(case_id)
+        if row:
+            try:
+                output_evidence = json.loads(
+                    row.get("evidence_refs_json") or "[]"
+                )
+                output_comparisons = json.loads(
+                    row.get("comparisons_json") or "[]"
+                )
+            except json.JSONDecodeError:
+                trace_errors[case_id].append(
+                    "agent trace could not be reconciled with invalid output JSON"
+                )
+                continue
+            evidence_ids = {
+                item.get("source_id")
+                for item in output_evidence
+            }
+            verified_ids = set(
+                validations.get("evidence", {}).get("source_ids", [])
+            )
+            if evidence_ids != verified_ids:
+                trace_errors[case_id].append(
+                    "workflow evidence verification does not match output references"
+                )
+            requested_refs = set(re.findall(
+                r"\bdelivery_[A-Za-z0-9_-]+\b",
+                request.get("question", ""),
+            ))
+            recorded_refs = {
+                item.get("reference_delivery_id")
+                for item in output_comparisons
+                if item.get("reference_delivery_id")
+            }
+            if requested_refs:
+                if "explicit_delivery_reference_retrieval" not in names:
+                    trace_errors[case_id].append(
+                        "explicit delivery reference was not dynamically retrieved"
+                    )
+                if not requested_refs.issubset(recorded_refs):
+                    trace_errors[case_id].append(
+                        "explicit delivery reference is missing from comparison output"
+                    )
+
+    for case_id, errors in trace_errors.items():
+        errors_by_case[case_id].extend(errors)
+
     for case_id in sorted(set(request_by_id) - seen):
         errors_by_case[case_id].append("missing scored case")
 
@@ -489,7 +969,6 @@ def main():
         priced_matches,
         priced_total,
     ) = check_sample_references()
-    output_by_id = {row.get("case_id"): row for row in output}
     unallocated_reasons = defaultdict(int)
     for case_id in request_by_id:
         row = output_by_id.get(case_id)
@@ -499,6 +978,8 @@ def main():
                 reason = "missing signed contribution evidence"
             elif "secondary limit" in rationale:
                 reason = "secondary constraint not passed"
+            elif "no candidate has positive net value" in rationale:
+                reason = "non-positive projected net value"
             elif "confirmed positive qualifying outcomes" in rationale:
                 reason = "no confirmed positive primary outcomes"
             else:
@@ -521,6 +1002,7 @@ def main():
         f"- Total allocated budget: **${totals['allocated']:.2f}**",
         f"- Total request budget: **${totals['budget']:.2f}**",
         f"- Evidence references checked: **{totals['evidence_refs']}**",
+        f"- Structured scored agent traces verified: **{len(set(trace_by_id) & set(request_by_id))} / {len(requests)}**",
         "- Unallocated-case reasons: "
         + "; ".join(
             f"{count} {reason}"
@@ -535,7 +1017,7 @@ def main():
         "",
         "## Evaluation scope and limitations",
         "",
-        "Automated checks cover the output header and row coverage, JSON arrays, positive allocations, budget reconciliation, campaign-ad and scope eligibility, aggregate scope caps, date-applicable advertisement limits, remaining-capacity projections, confirmed primary evidence, secondary-limit compliance, explicit creative restrictions, priced-test feasibility consistency, evidence source IDs, and rationale presence. The supplied sample comparison checks all 37 allocation/residual decisions and the priced feasibility fields in worked tests. These checks do not prove global optimality or establish a 90% overall decision-quality score; other creative and test-recommendation semantics still require domain or official-evaluator review.",
+        "Automated checks cover the output header and row coverage, JSON arrays, positive allocations, budget reconciliation, campaign-ad and scope eligibility, aggregate scope caps, date-applicable advertisement limits, remaining-capacity projections, confirmed primary evidence, requested primary and secondary report windows, secondary-limit compliance, request deadlines, minimum confirmed-outcome and at-most-one-booking restrictions, positive projected net value, signed contribution source/date/provenance, explicit creative restrictions, priced-test feasibility consistency, evidence source IDs, rationale presence, structured workflow stages, bounded/deduplicated tool calls, explicit delivery-reference retrieval, and independent budget/evidence validators. The supplied sample comparison checks all 37 allocation/residual decisions and the priced feasibility fields in worked tests. These checks do not prove global optimality or establish a 90% overall decision-quality score; creative and test-recommendation semantics still require domain or official-evaluator review.",
         "",
         "## Per-case verdicts",
         "",

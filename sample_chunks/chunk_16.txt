@@ -1,0 +1,42 @@
+ualifying outcome report for ad_94"},{"source_id":"secondary-report_386","detail":"Air monarch return rate was 1 of 18 over 7 days."},{"source_id":"outcome-report_694","detail":"New York qualifying outcome report for ad_96"},{"source_id":"secondary-report_387","detail":"Air monarch return rate is pending. Expected Oct 1."},{"source_id":"delivery_338","detail":"ad_92 ran in California on Sep 16 and spent $63."},{"source_id":"delivery_346","detail":"ad_94 ran in New York on Sep 18 and spent $80."}]
+
+rationale:
+Both selected Nike ads clear the 10% returns ceiling. California has 4.12 points of room at 5.88%, and New York has 4.44 points at 5.56%. Use each market’s retained orders for the buy.
+
+==========================================================================================
+CASE: case_22
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_99","scope":{"scope_id":"scope_23"},"allocation_usd":78},{"ad_variant_id":"ad_100","scope":{"scope_id":"scope_109"},"allocation_usd":78}]
+
+unallocated_budget_usd:
+44
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_98","scope":{"scope_id":"scope_109"},"spend_usd":59.0,"qualifying_outcomes":20,"primary":{"name":"cost_per_outcome","unit":"USD","value":2.95,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":18.18,"status":"confirmed","limit":8.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_97","scope":{"scope_id":"scope_109"},"spend_usd":68.0,"qualifying_outcomes":15,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.53,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":null,"status":"pending","limit":8.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_100","scope":{"scope_id":"scope_23"},"spend_usd":69.0,"qualifying_outcomes":20,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.45,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":18.37,"status":"confirmed","limit":8.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_98","scope":{"scope_id":"scope_23"},"spend_usd":54.0,"qualifying_outcomes":10,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.4,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":1.96,"status":"confirmed","limit":8.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_99","scope":{"scope_id":"scope_109"},"spend_usd":74.0,"qualifying_outcomes":17,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.35,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":2.22,"status":"confirmed","limit":8.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_99","scope":{"scope_id":"scope_23"},"spend_usd":66.0,"qualifying_outcomes":17,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.88,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":3.12,"status":"confirmed","limit":8.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_97","scope":{"scope_id":"scope_23"},"spend_usd":65.0,"qualifying_outcomes":15,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.33,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":null,"status":"pending","limit":8.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_100","scope":{"scope_id":"scope_109"},"spend_usd":52.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.33,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":2.56,"status":"confirmed","limit":8.0,"operator":"<=","meets_limit":true}}]
+
+creative_recommendations_json:
+[]
+
+comparisons_json:
+[]
+
+evidence_refs_json:
+[{"source_id":"case_22","detail":"Lower cost per fulfilled first app order from new install. The budget is $200 and the evidence cutoff is Oct 16."},{"source_id":"scope_109","detail":"Eligible placement in Colorado. Spend cap $78."},{"source_id":"outcome-report_706","detail":"Colorado qualifying outcome report for ad_98"},{"source_id":"secondary-report_394","detail":"Seven-day uninstall rate was 8 of 44 over 7 days."},{"source_id":"outcome-report_710","detail":"Colorado qualifying outcome report for ad_97"},{"source_id":"secondary-report_396","detail":"Seven-day uninstall rate is pending. Expected Oct 17."},{"source_id":"scope_23","detail":"Eligible placement in Texas. Spend cap $78."},{"source_id":"outcome-report_722","detail":"Texas qualifying outcome report for ad_100"},{"source_id":"secondary-report_403","detail":"Seven-day uninstall rate was 9 of 49 over 7 days."},{"source_id":"outcome-report_728","detail":"Texas qualifying outcome report for ad_98"},{"source_id":"secondary-report_407","detail":"Seven-day uninstall rate was 1 of 51 over 7 days."},{"source_id":"outcome-report_708","detail":"Colorado qualifying outcome report for ad_99"},{"source_id":"secondary-report_395","detail":"Seven-day uninstall rate was 1 of 45 over 7 days."},{"source_id":"outcome-report_724","detail":"Texas qualifying outcome report for ad_99"},{"source_id":"secondary-report_404","detail":"Seven-day uninstall rate was 1 of 32 over 7 days."},{"source_id":"outcome-report_726","detail":"Texas qualifying outcome report for ad_97"},{"source_id":"secondary-report_405","detail":"Seven-day uninstall rate is pending. Expected Oct 17."},{"source_id":"outcome-report_712","detail":"Colorado qualifying outcome report for ad_100"},{"source_id":"secondary-report_398","detail":"Seven-day uninstall rate was 1 of 39 over 7 days."},{"source_id":"delivery_362","detail":"ad_99 ran in Texas on Oct 4 and spent $66."},{"source_id":"delivery_356","detail":"ad_100 ran in Colorado on Oct 5 and spent $52."},{"source_id":"delivery_364","detail":"ad_98 ran in Texas on Oct 3. $54 spent, 7,013 impressions, 98 clicks."},{"source_id":"delivery_355","detail":"ad_97 ran in Colorado on Oct 3. $68 spent, 5,394 impressions, 102 clicks."}]
+
+rationale:
+Use ad_99 in Texas. Ad_98 led on installs but got ten fulfilled first orders on $54. In Colorado, ad_97’s uninstall report is still pending, so use ad_100 for the purchase goal.
+
+==========================================================================================
+CASE: case_23
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_103","scope":{"scope_id":"scope_59"},"allocation_usd":77}]
+
+unallocated_budget_usd:
+60
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_102","scope":{"scope_id":"scope_79"},"spend_usd":77.0,"qualifying_outcomes":22,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.5,"status":"confirmed"},"secondary":{"name":"paid_pickup_cancellation_rate","unit":"percent","value":4.35,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_101","scope":{"scope_id":"scope_79"},"spend_usd":64.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.33,"status":"confirmed"},"secondary":{"name":"paid_pickup_cancellation_rate","unit":"percent","value":7.69,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_102","scope":{"scope_id":"scope_59"},"spend_usd":75.0,"qualifying_outcomes":25,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.0,"status":"confirmed"},"secondary":{"name":"paid_pickup_cancellation_rate","unit":"percent","value":19.35,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_103","scope":{"scope_id":"scope_59"},"spend_usd":73.0,"qualifying_outcomes":21,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.48,"status":"confirmed"},"secondary":{"name":"paid_pickup_cancellation_rate","unit":"percent","value":4.55,"status":"confirmed","limit":9.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_104","scope":

@@ -1,0 +1,42 @@
+etail":"Featured bar substitution rate is pending. Expected May 19."},{"source_id":"delivery_454","detail":"ad_127 ran in the Northeast on May 5 and spent $54."},{"source_id":"delivery_462","detail":"ad_128 ran in the Midwest on May 6 and spent $82."}]
+
+rationale:
+Both featured-bar ads pass at one substitution in 21 reviews. A second substitution would put either at 9.52%, above the 9% limit.
+
+==========================================================================================
+CASE: case_29
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_132","scope":{"scope_id":"scope_55"},"allocation_usd":96}]
+
+unallocated_budget_usd:
+49
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_132","scope":{"scope_id":"scope_55"},"spend_usd":60.0,"qualifying_outcomes":15,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.0,"status":"confirmed"},"secondary":{"name":"sandbox_publish_verification_rate","unit":"percent","value":93.75,"status":"confirmed","limit":90.0,"operator":">=","meets_limit":true}},{"ad_variant_id":"ad_131","scope":{"scope_id":"scope_55"},"spend_usd":52.0,"qualifying_outcomes":10,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.2,"status":"confirmed"},"secondary":{"name":"sandbox_publish_verification_rate","unit":"percent","value":null,"status":"pending","limit":90.0,"operator":">=","meets_limit":null}},{"ad_variant_id":"ad_134","scope":{"scope_id":"scope_47"},"spend_usd":80.0,"qualifying_outcomes":16,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.0,"status":"confirmed"},"secondary":{"name":"sandbox_publish_verification_rate","unit":"percent","value":80.0,"status":"confirmed","limit":90.0,"operator":">=","meets_limit":false}},{"ad_variant_id":"ad_132","scope":{"scope_id":"scope_47"},"spend_usd":51.0,"qualifying_outcomes":15,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.4,"status":"confirmed"},"secondary":{"name":"sandbox_publish_verification_rate","unit":"percent","value":93.75,"status":"confirmed","limit":90.0,"operator":">=","meets_limit":true}},{"ad_variant_id":"ad_133","scope":{"scope_id":"scope_47"},"spend_usd":56.0,"qualifying_outcomes":11,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.09,"status":"confirmed"},"secondary":{"name":"sandbox_publish_verification_rate","unit":"percent","value":null,"status":"pending","limit":90.0,"operator":">=","meets_limit":null}},{"ad_variant_id":"ad_131","scope":{"scope_id":"scope_47"},"spend_usd":61.0,"qualifying_outcomes":8,"primary":{"name":"cost_per_outcome","unit":"USD","value":7.62,"status":"confirmed"},"secondary":{"name":"sandbox_publish_verification_rate","unit":"percent","value":88.89,"status":"confirmed","limit":90.0,"operator":">=","meets_limit":false}},{"ad_variant_id":"ad_133","scope":{"scope_id":"scope_55"},"spend_usd":51.0,"qualifying_outcomes":17,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.0,"status":"confirmed"},"secondary":{"name":"sandbox_publish_verification_rate","unit":"percent","value":80.95,"status":"confirmed","limit":90.0,"operator":">=","meets_limit":false}},{"ad_variant_id":"ad_134","scope":{"scope_id":"scope_55"},"spend_usd":73.0,"qualifying_outcomes":7,"primary":{"name":"cost_per_outcome","unit":"USD","value":10.43,"status":"confirmed"},"secondary":{"name":"sandbox_publish_verification_rate","unit":"percent","value":87.5,"status":"confirmed","limit":90.0,"operator":">=","meets_limit":false}}]
+
+creative_recommendations_json:
+[]
+
+comparisons_json:
+[]
+
+evidence_refs_json:
+[{"source_id":"case_29","detail":"Lower cost per verified first sandbox campaign published. The budget is $145 and the evidence cutoff is Sep 8."},{"source_id":"scope_55","detail":"Eligible placement in Texas. Spend cap $96."},{"source_id":"outcome-report_940","detail":"Texas qualifying outcome report for ad_132"},{"source_id":"secondary-report_525","detail":"Sandbox publish verification rate was 15 of 16 over 3 days."},{"source_id":"outcome-report_942","detail":"Texas qualifying outcome report for ad_131"},{"source_id":"secondary-report_526","detail":"Sandbox publish verification rate is pending. Expected Sep 9."},{"source_id":"scope_47","detail":"Eligible placement in New York. Spend cap $0."},{"source_id":"outcome-report_954","detail":"New York qualifying outcome report for ad_134"},{"source_id":"secondary-report_533","detail":"Sandbox publish verification rate was 16 of 20 over 3 days."},{"source_id":"outcome-report_956","detail":"New York qualifying outcome report for ad_132"},{"source_id":"secondary-report_534","detail":"Sandbox publish verification rate was 15 of 16 over 3 days."},{"source_id":"outcome-report_958","detail":"New York qualifying outcome report for ad_133"},{"source_id":"secondary-report_535","detail":"Sandbox publish verification rate is pending. Expected Sep 9."},{"source_id":"outcome-report_960","detail":"New York qualifying outcome report for ad_131"},{"source_id":"secondary-report_537","detail":"Sandbox publish verification rate was 8 of 9 over 3 days."},{"source_id":"outcome-report_938","detail":"Texas qualifying outcome report for ad_133"},{"source_id":"secondary-report_524","detail":"Sandbox publish verification rate was 17 of 21 over 3 days."},{"source_id":"outcome-report_944","detail":"Texas qualifying outcome report for ad_134"},{"source_id":"secondary-report_528","detail":"Sandbox publish verification rate was 7 of 8 over 3 days."},{"source_id":"delivery_470","detail":"ad_132 ran in Texas on Aug 26 and spent $60."},{"source_id":"delivery_481","detail":"ad_133 ran in Mexico City on Aug 26. $55 spent, 3,973 impressions, 158 clicks."}]
+
+rationale:
+Texas is the only open intake and ad_132 clears verification at 15 of 16. Mexico City is out of scope even with 27 verified publishes. New York has reached its cap.
+
+==========================================================================================
+CASE: case_30
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_135","scope":{"scope_id":"scope_71"},"allocation_usd":71},{"ad_variant_id":"ad_137","scope":{"scope_id":"scope_27"},"allocation_usd":81}]
+
+unallocated_budget_usd:
+36
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_137","scope":{"scope_id":"scope_27"},"spend_usd":55.0,"qualifying_outcomes":14,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.93,"status":"confirmed"},"secondary":{"name":"starter_review_test_failure_rate","unit":"percent","value":6.67,"status":"confirmed","limit":16.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_136","scope":{"scope_id":"scope_27"},"spend_usd":79.0,"qualifying_outcomes":11,"primary":{"name":"cost_per_outcome","unit":"USD","value":7.18,"status":"confirmed"},"secondary":{"name":"starter_review_test_failure_rate","unit":"percent","value":null,"status":"pending","limit":16.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_135","scope":{"scope_id":"scope_27"},"spend_usd":66.0,"qualifying_outcomes":17,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.88,"status":"confirmed"},"secondary":{"name":"starter_review_test_failure_rate","unit":"percent","value":19.05,"status":"confirmed","limit":16.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_138","scope":{"scope_id":"scope_27"},"spend_usd":53.0,"qualifying_outcomes":8,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.62,"status":"confirmed"},"secondary":{"name":"starter_review_test_failure_rate","unit":"percent","value":11.11,"status":"confirmed","limit":16.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_136","scope":{"scope_id":"scope_71"},"spend_usd":53.0,"qualifying_outcomes":17,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.12,"status":"confirmed"},"secondary":{"name":"starter_review_test_failure_rate","unit":"percent","value":19.05,"status":"confirmed","limit":16.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_135",

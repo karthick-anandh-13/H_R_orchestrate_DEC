@@ -1,0 +1,127 @@
+MISSING DATA INVESTIGATION REPORT
+============================================================
+
+SUMMARY
+----------------------------------------
+{
+    "total_csv_files": 4,
+    "total_sqlite_databases": 8,
+    "total_sqlite_tables": 7,
+    "total_sqlite_views": 0,
+    "total_csv_missing_values": 1026,
+    "total_sqlite_missing_values": 12779,
+    "total_missing_values": 13805,
+    "affected_csv_rows": 537,
+    "affected_sqlite_rows": 8637,
+    "total_affected_rows": 9174,
+    "total_warnings": 0
+}
+
+CSV INVESTIGATION
+----------------------------------------
+
+File: marketing_requests.csv
+Rows: 500
+Affected rows: 500
+Missing values:
+  outcome_value_usd: 464
+  incentive_cost_usd: 490
+
+File: output.csv
+Rows: 0
+Affected rows: 0
+Missing values:
+
+File: sample_marketing_requests.csv
+Rows: 37
+Affected rows: 37
+Missing values:
+  outcome_value_usd: 35
+  incentive_cost_usd: 37
+
+File: sample_output.csv
+Rows: 37
+Affected rows: 0
+Missing values:
+
+
+SQLITE INVESTIGATION
+----------------------------------------
+
+Database: ab_tests.sqlite
+Integrity: ok
+Views: []
+
+  Table: ab_tests
+  Rows: 210
+  Affected rows: 0
+
+Database: ad_limits.sqlite
+Integrity: ok
+Views: []
+
+Database: ads.sqlite
+Integrity: ok
+Views: []
+
+  Table: ads
+  Rows: 221
+  Affected rows: 26
+    ad_copy: 3
+    cta: 18
+    media_path: 8
+
+Database: case_scopes.sqlite
+Integrity: ok
+Views: []
+
+  Table: case_scopes
+  Rows: 1239
+  Affected rows: 595
+    max_spend_usd: 593
+    language: 2
+    case_id: 45
+    eligible: 45
+
+Database: delivery_report.sqlite
+Integrity: ok
+Views: []
+
+  Table: delivery_report
+  Rows: 2155
+  Affected rows: 1252
+    video_starts: 1252
+
+Database: outcome_reports.sqlite
+Integrity: ok
+Views: []
+
+  Table: outcome_reports
+  Rows: 4571
+  Affected rows: 4571
+    settles_on: 4509
+    measurement_definition: 4049
+    count: 62
+
+Database: secondary_reports.sqlite
+Integrity: ok
+Views: []
+
+  Table: secondary_reports
+  Rows: 2193
+  Affected rows: 2193
+    settles_on: 2116
+    numerator: 77
+
+Database: video_segment_metrics.sqlite
+Integrity: ok
+Views: []
+
+  Table: video_segment_metrics
+  Rows: 594
+  Affected rows: 0
+
+
+WARNINGS
+----------------------------------------
+No warnings found.

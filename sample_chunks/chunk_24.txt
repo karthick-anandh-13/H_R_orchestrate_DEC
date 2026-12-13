@@ -1,0 +1,73 @@
+"opening shot","reference":"00:04–00:07.8","proposed_change":"Open on the pickup-time selector.","source_id":"video-segment_473","reason":"The selector drew 29 CTA clicks from 549 starts at that point. That gives us a shot to test up front."}]
+
+comparisons_json:
+[{"status":"proposed","held_fixed":["copy","store audience","offer"],"decision_rule":"Switch if the pickup selector lowers cost per fulfilled first app order and seven-day uninstalls stay at or below 10%.","varied":["opening shot"],"comparison_id":null,"arms":["Current pickup video opening","Pickup-time selector first"]}]
+
+evidence_refs_json:
+[{"source_id":"case_34","detail":"Lower cost per first fulfilled attributed app order. The budget is $0 and the evidence cutoff is Jun 15."},{"source_id":"scope_125","detail":"Eligible placement in Seattle. Spend cap $0."},{"source_id":"outcome-report_1040","detail":"Seattle qualifying outcome report for ad_13"},{"source_id":"secondary-report_581","detail":"Seven-day uninstall rate was 3 of 42 over 7 days."},{"source_id":"ad_13","detail":"The current Seattle pickup video shows the time selector later in the cut."},{"source_id":"video-segment_444","detail":"Existing order-ahead phone shot. 3–4s in delivery_520: 598 starts, 549 reaching the end, 11 CTA clicks."},{"source_id":"video-segment_473","detail":"The pickup-time selector at 00:04–00:07.8 drew 29 CTA clicks from 549 playbacks at the segment start."},{"source_id":"video-segment_443","detail":"0–3s in delivery_520: 980 starts, 598 reaching the end, 7 CTA clicks."}]
+
+rationale:
+Hold the rollout and test the pickup selector as the opener. The selector drew 29 CTA clicks across 549 starts at that point (5.28 per 100), versus 0.71 in the opening. Judge the new cut on fulfilled first orders and uninstalls.
+
+==========================================================================================
+CASE: case_35
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_76","scope":{"scope_id":"scope_126"},"allocation_usd":50}]
+
+unallocated_budget_usd:
+20
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_75","scope":{"scope_id":"scope_126"},"spend_usd":45.0,"qualifying_outcomes":15,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.0,"status":"confirmed"},"secondary":{"name":"dealer_no_show_rate","unit":"percent","value":10.0,"status":"confirmed","limit":18.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_76","scope":{"scope_id":"scope_126"},"spend_usd":60.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.0,"status":"confirmed"},"secondary":{"name":"dealer_no_show_rate","unit":"percent","value":10.0,"status":"confirmed","limit":18.0,"operator":"<=","meets_limit":true}}]
+
+creative_recommendations_json:
+[]
+
+comparisons_json:
+[]
+
+evidence_refs_json:
+[{"source_id":"case_35","detail":"Lower cost per attended eligible kangoo e tech test drive. The budget is $70 and the evidence cutoff is Apr 15."},{"source_id":"scope_126","detail":"Eligible placement in West Midlands. Spend cap $70."},{"source_id":"outcome-report_1042","detail":"West Midlands qualifying outcome report for ad_75"},{"source_id":"secondary-report_582","detail":"Dealer no-show rate was 2 of 20 over 4 days."},{"source_id":"ad-limit_07","detail":"The dealer on this route has no remaining eligible appointments."},{"source_id":"outcome-report_1044","detail":"West Midlands qualifying outcome report for ad_76"},{"source_id":"secondary-report_583","detail":"Dealer no-show rate was 2 of 20 over 4 days."},{"source_id":"ad-limit_08","detail":"The dealer can support $50 of additional spend in this window."},{"source_id":"ad_75","detail":"Route-fit ad"},{"source_id":"ad_76","detail":"Participating dealer invitation"},{"source_id":"delivery_522","detail":"ad_76 ran in West Midlands on Apr 5 and spent $60."},{"source_id":"delivery_521","detail":"ad_75 ran in West Midlands on Apr 5. $45 spent, 6,000 impressions, 150 clicks."}]
+
+rationale:
+Use ad_76. It costs $5 per attended drive and can take $50. Ad_75 is cheaper at $3 but has a zero cap. If that placement reopens with the same eligibility and results, it can take the $20 left.
+
+==========================================================================================
+CASE: case_636
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_139","scope":{"scope_id":"scope_327"},"allocation_usd":90}]
+
+unallocated_budget_usd:
+60
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_139","scope":{"scope_id":"scope_327"},"spend_usd":80,"qualifying_outcomes":19,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.21,"status":"confirmed"},"secondary":{"name":"workflow_verification_failure_rate","unit":"percent","value":5.0,"numerator":1,"denominator":20,"status":"confirmed","limit":6,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_142","scope":{"scope_id":"scope_327"},"spend_usd":80,"qualifying_outcomes":22,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.64,"status":"confirmed"},"secondary":{"name":"workflow_verification_failure_rate","unit":"percent","value":8.33,"numerator":2,"denominator":24,"status":"confirmed","limit":6,"operator":"<=","meets_limit":false}}]
+
+creative_recommendations_json:
+[{"ad_variant_id":"ad_139","element":"second sentence of the copy","reference":"Run the assigned steps and check the result in your practice organization.","proposed_change":"Replace the second sentence with “In your practice organization, compare the generated release notes with the expected output.”","reason":"Name the exact check users need to complete.","source_id":"ad_139"}]
+
+comparisons_json:
+[{"status":"proposed","comparison_id":null,"arms":["A: ad_139 with its current verification instruction","B: ad_139 with the second sentence spelling out the expected-output check"],"varied":["Wording of the verification instruction in the second sentence"],"held_fixed":["Opening line","Release-notes video","Download CTA","Assigned workflow","Northeast iOS Facebook Feed audience","Dates","Media budget per arm"],"estimated_cost_usd":50,"available_for_test_usd":60,"fits_budget":true,"decision_rule":"Split the eligible audience at random. Once results settle, switch to B if verified workflows cost less and verification failures stay at or below 6%. Keep A if the result is unclear."}]
+
+evidence_refs_json:
+[{"source_id":"case_636","detail":"$150 budget, $25 per proposed test arm, and 6% verification failure limit"},{"source_id":"scope_327","detail":"Approved Northeast iOS Facebook Feed scope"},{"source_id":"ad-limit_69","detail":"Signed $90 rollout cap for ad_139"},{"source_id":"ad_139","detail":"Current release-notes copy asks the viewer to check the result in the practice organization"},{"source_id":"delivery_810","detail":"ad_139 spent $80 in the Northeast delivery cohort"},{"source_id":"outcome-report_1620","detail":"ad_139 produced 19 verified first workflows"},{"source_id":"secondary-report_879","detail":"ad_139 had 1 verification failures in 20 reviewed attempts"},{"source_id":"delivery_811","detail":"ad_142 spent $80 in the Northeast delivery cohort"},{"source_id":"outcome-report_1622","detail":"ad_142 produced 22 verified first workflows"},{"source_id":"secondary-report_880","detail":"ad_142 had 2 verification failures in 24 reviewed attempts"}]
+
+rationale:
+Keep ad_139. It passes the 6% verification failure limit, while cheaper ad_142 fails at 8.33%. The signed rollout cap leaves enough for two $25 test arms and $10 to spare.
+
+==========================================================================================
+CASE: case_637
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_139","scope":{"scope_id":"scope_328"},"allocation_usd":120}]
+
+unallocated_budget_usd:
+30
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_139","scope":{"scope_i

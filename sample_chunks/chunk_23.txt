@@ -1,0 +1,70 @@
+"scope_61","detail":"Eligible placement in the West Coast. Spend cap $79."},{"source_id":"outcome-report_1018","detail":"West Coast qualifying outcome report for ad_141"},{"source_id":"secondary-report_569","detail":"Workflow verification failure rate was 5 of 25 over 3 days."},{"source_id":"outcome-report_1020","detail":"West Coast qualifying outcome report for ad_139"},{"source_id":"secondary-report_570","detail":"Workflow verification failure rate was 1 of 17 over 3 days."},{"source_id":"outcome-report_1022","detail":"West Coast qualifying outcome report for ad_140"},{"source_id":"secondary-report_571","detail":"Workflow verification failure rate is pending. Expected Nov 27."},{"source_id":"outcome-report_1024","detail":"West Coast qualifying outcome report for ad_142"},{"source_id":"secondary-report_573","detail":"Workflow verification failure rate was 1 of 10 over 3 days."},{"source_id":"outcome-report_1002","detail":"Northeast qualifying outcome report for ad_141"},{"source_id":"secondary-report_560","detail":"Workflow verification failure rate was 4 of 23 over 3 days."},{"source_id":"outcome-report_1008","detail":"Northeast qualifying outcome report for ad_140"},{"source_id":"secondary-report_564","detail":"Workflow verification failure rate was 1 of 11 over 3 days."},{"source_id":"delivery_502","detail":"ad_139 ran in the Northeast on Nov 13 and spent $52."},{"source_id":"delivery_510","detail":"ad_139 ran in the West Coast on Nov 13 and spent $60."}]
+
+rationale:
+Use ad_139 in both markets. It costs $3.06 per verified workflow in the Northeast and $3.75 on the West Coast. The Northeast reaches its cap. The West Coast can take $7 more.
+
+==========================================================================================
+CASE: case_32
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_102","scope":{"scope_id":"scope_123"},"allocation_usd":40}]
+
+unallocated_budget_usd:
+0
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_102","scope":{"scope_id":"scope_123"},"spend_usd":36.0,"qualifying_outcomes":18,"primary":{"name":"cost_per_outcome","unit":"USD","value":2.0,"status":"confirmed"},"secondary":{"name":"paid_pickup_cancellation_rate","unit":"percent","value":2.0,"status":"confirmed","limit":8.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_101","scope":{"scope_id":"scope_123"},"spend_usd":36.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.0,"status":"confirmed"},"secondary":{"name":"paid_pickup_cancellation_rate","unit":"percent","value":3.0,"status":"confirmed","limit":8.0,"operator":"<=","meets_limit":true}}]
+
+creative_recommendations_json:
+[{"ad_variant_id":"ad_102","element":"cup count","proposed_change":"Make a two-cup version of the oolong still. Keep the drink, background, and caption.","reference":"The winning still shows one Da Hong Pao oolong cup."}]
+
+comparisons_json:
+[{"status":"analyzed","arms":["arm_01","arm_02"],"held_fixed":["audience","placement","caption","spend"],"comparison_id":"ab-test_32","varied":["flavor","composition"],"finding":"At $36 per arm, oolong had 18 fulfilled pickups at $2 each and 2% cancellations. Matcha had 12 at $3 each and 3% cancellations. Oolong’s 50% lift applies to the still as tested. Both the flavor and cup count changed."},{"status":"proposed","comparison_id":null,"arms":["Current one-cup oolong still (ad_102)","Matched two-cup oolong still"],"varied":["Number of oolong cups shown"],"held_fixed":["oolong flavor","caption","offer","Los Angeles pickup audience","placement","delivery dates","arm spend"],"decision_rule":"Switch to two cups if cost per fulfilled pickup falls and paid pickup cancellations stay at or below 8%. Otherwise keep one cup."}]
+
+evidence_refs_json:
+[{"source_id":"case_32","detail":"Lower cost per fulfilled paid featured tiramisu drink order. The budget is $40 and the evidence cutoff is Jul 12."},{"source_id":"scope_123","detail":"Eligible placement in Los Angeles. Spend cap $40."},{"source_id":"outcome-report_1034","detail":"Los Angeles qualifying outcome report for ad_102"},{"source_id":"secondary-report_578","detail":"Paid pickup cancellation rate was 2 of 100 over 3 days."},{"source_id":"outcome-report_1036","detail":"Los Angeles qualifying outcome report for ad_101"},{"source_id":"secondary-report_579","detail":"Paid pickup cancellation rate was 3 of 100 over 3 days."},{"source_id":"ad_102","detail":"Single-cup oolong still"},{"source_id":"ad_101","detail":"Two-cup matcha still"},{"source_id":"ab-test_32","detail":"Randomized test changed both cup composition and flavor"},{"source_id":"delivery_517","detail":"ad_102 ran in Los Angeles on Jul 2 and spent $36."},{"source_id":"delivery_518","detail":"ad_101 ran in Los Angeles on Jul 2. $36 spent, 6,000 impressions, 150 clicks."}]
+
+rationale:
+Use the one-cup oolong still at $2 per fulfilled pickup and 2% cancellations. The test also changed flavor, so cup count needs its own test. Keep the oolong, audience, and spend fixed.
+
+==========================================================================================
+CASE: case_33
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_85","scope":{"scope_id":"scope_124"},"allocation_usd":50}]
+
+unallocated_budget_usd:
+0
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_85","scope":{"scope_id":"scope_124"},"spend_usd":40.0,"qualifying_outcomes":10,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.0,"status":"confirmed"},"secondary":{"name":"first_order_delivery_failure_rate","unit":"percent","value":4.0,"status":"confirmed","limit":10.0,"operator":"<=","meets_limit":true}}]
+
+creative_recommendations_json:
+[{"ad_variant_id":"ad_85","element":"delivery copy","proposed_change":"Test a first-order delivery line that the client can actually offer."}]
+
+comparisons_json:
+[{"status":"proposed","held_fixed":["price","placement","audience"],"decision_rule":"Switch if the delivery line lowers cost per eligible first delivered app order and delivery failures stay at or below 10%.","varied":["approved delivery copy"],"comparison_id":null,"arms":["Current ad_85 copy","ad_85 with the approved first-order delivery message"]}]
+
+evidence_refs_json:
+[{"source_id":"case_33","detail":"Lower cost per first paid delivered eligible app order. The budget is $50 and the evidence cutoff is Nov 18."},{"source_id":"scope_124","detail":"Eligible placement in Hyderabad. Spend cap $50."},{"source_id":"outcome-report_1038","detail":"Hyderabad qualifying outcome report for ad_85"},{"source_id":"secondary-report_580","detail":"First-order delivery failure rate was 2 of 50 over 4 days."},{"source_id":"ad_85","detail":"Client first-order ad"},{"source_id":"ad_91","detail":"Meesho first-order delivery message"},{"source_id":"delivery_736","detail":"The peer ran in a different flight with a different offer."},{"source_id":"delivery_519","detail":"ad_85 ran in Hyderabad on Nov 6 and spent $40."}]
+
+rationale:
+Use the client’s fulfilled first orders to choose the ad. Meesho’s free-delivery line is worth testing, but it also ran with a first-order discount in a separate flight. Test the delivery line with the client’s audience, price, and offer held fixed.
+
+==========================================================================================
+CASE: case_34
+==========================================================================================
+
+allocations_json:
+[]
+
+unallocated_budget_usd:
+0
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_13","scope":{"scope_id":"scope_125"},"spend_usd":54.0,"qualifying_outcomes":9,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.0,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":7.14,"status":"confirmed","limit":10.0,"operator":"<=","meets_limit":true}}]
+
+creative_recommendations_json:
+[{"ad_variant_id":"ad_13","element":

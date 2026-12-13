@@ -1,0 +1,298 @@
+{
+    "project": "H_R_orchestrate_DEC",
+    "csv_files": [
+        {
+            "file": "marketing_requests.csv",
+            "rows": 500,
+            "columns": [
+                "case_id",
+                "campaign_id",
+                "question",
+                "as_of",
+                "decision_deadline",
+                "budget_usd",
+                "objective",
+                "success_event",
+                "outcome_value_usd",
+                "incentive_cost_usd",
+                "secondary_metric",
+                "secondary_operator",
+                "secondary_limit_pct"
+            ],
+            "missing_values": {
+                "outcome_value_usd": 464,
+                "incentive_cost_usd": 490
+            },
+            "duplicate_rows": 0,
+            "extra_spaces": {},
+            "empty_rows": 0
+        },
+        {
+            "file": "output.csv",
+            "rows": 0,
+            "columns": [
+                "case_id",
+                "allocations_json",
+                "unallocated_budget_usd",
+                "decision_metrics_json",
+                "creative_recommendations_json",
+                "comparisons_json",
+                "evidence_refs_json",
+                "rationale"
+            ],
+            "missing_values": {},
+            "duplicate_rows": 0,
+            "extra_spaces": {},
+            "empty_rows": 0
+        },
+        {
+            "file": "sample_marketing_requests.csv",
+            "rows": 37,
+            "columns": [
+                "case_id",
+                "campaign_id",
+                "question",
+                "as_of",
+                "decision_deadline",
+                "budget_usd",
+                "objective",
+                "success_event",
+                "outcome_value_usd",
+                "incentive_cost_usd",
+                "secondary_metric",
+                "secondary_operator",
+                "secondary_limit_pct"
+            ],
+            "missing_values": {
+                "outcome_value_usd": 35,
+                "incentive_cost_usd": 37
+            },
+            "duplicate_rows": 0,
+            "extra_spaces": {},
+            "empty_rows": 0
+        },
+        {
+            "file": "sample_output.csv",
+            "rows": 37,
+            "columns": [
+                "case_id",
+                "allocations_json",
+                "unallocated_budget_usd",
+                "decision_metrics_json",
+                "creative_recommendations_json",
+                "comparisons_json",
+                "evidence_refs_json",
+                "rationale"
+            ],
+            "missing_values": {},
+            "duplicate_rows": 0,
+            "extra_spaces": {},
+            "empty_rows": 0
+        }
+    ],
+    "sqlite_databases": [
+        {
+            "database": "ab_tests.sqlite",
+            "tables": [
+                {
+                    "table": "ab_tests",
+                    "rows": 210,
+                    "columns": [
+                        "comparison_id",
+                        "arm_id",
+                        "delivery_id",
+                        "assignment_method",
+                        "changed_element",
+                        "held_fixed",
+                        "reported_on"
+                    ],
+                    "missing_values": {},
+                    "duplicate_rows": 0,
+                    "extra_spaces": {}
+                }
+            ],
+            "integrity": "ok",
+            "foreign_key_errors": []
+        },
+        {
+            "database": "ad_limits.sqlite",
+            "tables": [],
+            "integrity": "ok",
+            "foreign_key_errors": []
+        },
+        {
+            "database": "ads.sqlite",
+            "tables": [
+                {
+                    "table": "ads",
+                    "rows": 221,
+                    "columns": [
+                        "ad_id",
+                        "campaign_id",
+                        "ad_copy",
+                        "cta",
+                        "media_path",
+                        "ad_source",
+                        "brand"
+                    ],
+                    "missing_values": {
+                        "ad_copy": 3,
+                        "cta": 18,
+                        "media_path": 8
+                    },
+                    "duplicate_rows": 0,
+                    "extra_spaces": {}
+                }
+            ],
+            "integrity": "ok",
+            "foreign_key_errors": []
+        },
+        {
+            "database": "case_scopes.sqlite",
+            "tables": [
+                {
+                    "table": "case_scopes",
+                    "rows": 1239,
+                    "columns": [
+                        "scope_id",
+                        "case_id",
+                        "country",
+                        "region",
+                        "audience",
+                        "platform",
+                        "channel",
+                        "device",
+                        "os",
+                        "language",
+                        "age_band",
+                        "eligible",
+                        "max_spend_usd"
+                    ],
+                    "missing_values": {
+                        "max_spend_usd": 593,
+                        "language": 2,
+                        "case_id": 45,
+                        "eligible": 45
+                    },
+                    "duplicate_rows": 0,
+                    "extra_spaces": {}
+                }
+            ],
+            "integrity": "ok",
+            "foreign_key_errors": []
+        },
+        {
+            "database": "delivery_report.sqlite",
+            "tables": [
+                {
+                    "table": "delivery_report",
+                    "rows": 2155,
+                    "columns": [
+                        "delivery_id",
+                        "scope_id",
+                        "delivery_date",
+                        "impressions",
+                        "clicks",
+                        "interactions",
+                        "video_starts",
+                        "spend_usd",
+                        "ad_id"
+                    ],
+                    "missing_values": {
+                        "video_starts": 1252
+                    },
+                    "duplicate_rows": 0,
+                    "extra_spaces": {}
+                }
+            ],
+            "integrity": "ok",
+            "foreign_key_errors": []
+        },
+        {
+            "database": "outcome_reports.sqlite",
+            "tables": [
+                {
+                    "table": "outcome_reports",
+                    "rows": 4571,
+                    "columns": [
+                        "report_id",
+                        "delivery_id",
+                        "event",
+                        "stage",
+                        "count",
+                        "reported_on",
+                        "settles_on",
+                        "measurement_definition"
+                    ],
+                    "missing_values": {
+                        "settles_on": 4509,
+                        "measurement_definition": 4049,
+                        "count": 62
+                    },
+                    "duplicate_rows": 0,
+                    "extra_spaces": {}
+                }
+            ],
+            "integrity": "ok",
+            "foreign_key_errors": []
+        },
+        {
+            "database": "secondary_reports.sqlite",
+            "tables": [
+                {
+                    "table": "secondary_reports",
+                    "rows": 2193,
+                    "columns": [
+                        "report_id",
+                        "delivery_id",
+                        "metric",
+                        "numerator",
+                        "denominator",
+                        "window_days",
+                        "reported_on",
+                        "settles_on"
+                    ],
+                    "missing_values": {
+                        "settles_on": 2116,
+                        "numerator": 77
+                    },
+                    "duplicate_rows": 0,
+                    "extra_spaces": {}
+                }
+            ],
+            "integrity": "ok",
+            "foreign_key_errors": []
+        },
+        {
+            "database": "video_segment_metrics.sqlite",
+            "tables": [
+                {
+                    "table": "video_segment_metrics",
+                    "rows": 594,
+                    "columns": [
+                        "segment_report_id",
+                        "delivery_id",
+                        "segment_start_ms",
+                        "segment_end_ms",
+                        "playbacks_at_start",
+                        "playbacks_at_end",
+                        "cta_clicks",
+                        "reported_on"
+                    ],
+                    "missing_values": {},
+                    "duplicate_rows": 0,
+                    "extra_spaces": {}
+                }
+            ],
+            "integrity": "ok",
+            "foreign_key_errors": []
+        }
+    ],
+    "warnings": [],
+    "summary": {
+        "total_csv_files": 4,
+        "total_sqlite_databases": 8,
+        "total_tables": 7,
+        "total_warnings": 0
+    }
+}

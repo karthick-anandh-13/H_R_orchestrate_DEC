@@ -1,0 +1,42 @@
+e gift fulfillment rate was 1 of 24 over 3 days."},{"source_id":"outcome-report_76","detail":"Chicago qualifying outcome report for ad_09"},{"source_id":"secondary-report_43","detail":"Late gift fulfillment rate was 1 of 10 over 3 days."},{"source_id":"outcome-report_70","detail":"Chicago qualifying outcome report for ad_08"},{"source_id":"secondary-report_39","detail":"Late gift fulfillment rate was 4 of 23 over 3 days."},{"source_id":"outcome-report_74","detail":"Chicago qualifying outcome report for ad_11"},{"source_id":"secondary-report_41","detail":"Late gift fulfillment rate is pending. Expected Dec 12."},{"source_id":"delivery_36","detail":"ad_06 ran in Chicago on Nov 29 and spent $64."},{"source_id":"delivery_35","detail":"ad_08 ran in Chicago on Nov 30. $64 spent, 7,734 impressions, 152 clicks."}]
+
+rationale:
+The Twin Cities buy has ended. In Chicago, ad_08 had four late orders out of 23 and failed the 6% limit. Ad_06 passed with one late order out of 24.
+
+==========================================================================================
+CASE: case_04
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_16","scope":{"scope_id":"scope_69"},"allocation_usd":81}]
+
+unallocated_budget_usd:
+84
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_14","scope":{"scope_id":"scope_69"},"spend_usd":64.0,"qualifying_outcomes":19,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.37,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":18.42,"status":"confirmed","limit":14.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_16","scope":{"scope_id":"scope_69"},"spend_usd":67.0,"qualifying_outcomes":17,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.94,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":3.33,"status":"confirmed","limit":14.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_12","scope":{"scope_id":"scope_103"},"spend_usd":73.0,"qualifying_outcomes":17,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.29,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":2.5,"status":"confirmed","limit":14.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_15","scope":{"scope_id":"scope_103"},"spend_usd":78.0,"qualifying_outcomes":12,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.5,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":null,"status":"pending","limit":14.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_14","scope":{"scope_id":"scope_103"},"spend_usd":72.0,"qualifying_outcomes":7,"primary":{"name":"cost_per_outcome","unit":"USD","value":10.29,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":2.78,"status":"confirmed","limit":14.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_15","scope":{"scope_id":"scope_69"},"spend_usd":76.0,"qualifying_outcomes":13,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.85,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":null,"status":"pending","limit":14.0,"operator":"<=","meets_limit":null}},{"ad_variant_id":"ad_13","scope":{"scope_id":"scope_103"},"spend_usd":80.0,"qualifying_outcomes":18,"primary":{"name":"cost_per_outcome","unit":"USD","value":4.44,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":17.24,"status":"confirmed","limit":14.0,"operator":"<=","meets_limit":false}},{"ad_variant_id":"ad_16","scope":{"scope_id":"scope_103"},"spend_usd":55.0,"qualifying_outcomes":11,"primary":{"name":"cost_per_outcome","unit":"USD","value":5.0,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":2.13,"status":"confirmed","limit":14.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_13","scope":{"scope_id":"scope_69"},"spend_usd":62.0,"qualifying_outcomes":10,"primary":{"name":"cost_per_outcome","unit":"USD","value":6.2,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":2.56,"status":"confirmed","limit":14.0,"operator":"<=","meets_limit":true}},{"ad_variant_id":"ad_12","scope":{"scope_id":"scope_69"},"spend_usd":68.0,"qualifying_outcomes":6,"primary":{"name":"cost_per_outcome","unit":"USD","value":11.33,"status":"confirmed"},"secondary":{"name":"seven_day_uninstall_rate","unit":"percent","value":2.56,"status":"confirmed","limit":14.0,"operator":"<=","meets_limit":true}}]
+
+creative_recommendations_json:
+[]
+
+comparisons_json:
+[]
+
+evidence_refs_json:
+[{"source_id":"case_04","detail":"Lower cost per first fulfilled attributed app order. The budget is $165 and the evidence cutoff is May 26."},{"source_id":"scope_69","detail":"Eligible placement in Seattle. Spend cap $81."},{"source_id":"outcome-report_90","detail":"Seattle qualifying outcome report for ad_14"},{"source_id":"secondary-report_50","detail":"Seven-day uninstall rate was 7 of 38 over 7 days."},{"source_id":"outcome-report_92","detail":"Seattle qualifying outcome report for ad_16"},{"source_id":"secondary-report_51","detail":"Seven-day uninstall rate was 1 of 30 over 7 days."},{"source_id":"scope_103","detail":"Eligible placement in Boston. Spend cap $0."},{"source_id":"outcome-report_112","detail":"Boston qualifying outcome report for ad_12"},{"source_id":"secondary-report_62","detail":"Seven-day uninstall rate was 1 of 40 over 7 days."},{"source_id":"outcome-report_114","detail":"Boston qualifying outcome report for ad_15"},{"source_id":"secondary-report_63","detail":"Seven-day uninstall rate is pending. Expected May 27."},{"source_id":"outcome-report_118","detail":"Boston qualifying outcome report for ad_14"},{"source_id":"secondary-report_66","detail":"Seven-day uninstall rate was 1 of 36 over 7 days."},{"source_id":"outcome-report_94","detail":"Seattle qualifying outcome report for ad_15"},{"source_id":"secondary-report_52","detail":"Seven-day uninstall rate is pending. Expected May 27."},{"source_id":"outcome-report_110","detail":"Boston qualifying outcome report for ad_13"},{"source_id":"secondary-report_61","detail":"Seven-day uninstall rate was 5 of 29 over 7 days."},{"source_id":"outcome-report_116","detail":"Boston qualifying outcome report for ad_16"},{"source_id":"secondary-report_65","detail":"Seven-day uninstall rate was 1 of 47 over 7 days."},{"source_id":"outcome-report_96","detail":"Seattle qualifying outcome report for ad_13"},{"source_id":"secondary-report_54","detail":"Seven-day uninstall rate was 1 of 39 over 7 days."},{"source_id":"outcome-report_98","detail":"Seattle qualifying outcome report for ad_12"},{"source_id":"secondary-report_55","detail":"Seven-day uninstall rate was 1 of 39 over 7 days."},{"source_id":"delivery_46","detail":"ad_16 ran in Seattle on May 13 and spent $67."},{"source_id":"delivery_47","detail":"ad_15 ran in Seattle on May 14. $76 spent, 4,659 impressions, 62 clicks."}]
+
+rationale:
+Use ad_16 in Seattle. It costs $3.94 per fulfilled first order and passes the uninstall limit. Even if ad_15’s pending review clears, it still costs $5.85 per order.
+
+==========================================================================================
+CASE: case_05
+==========================================================================================
+
+allocations_json:
+[{"ad_variant_id":"ad_21","scope":{"scope_id":"scope_117"},"allocation_usd":87},{"ad_variant_id":"ad_23","scope":{"scope_id":"scope_88"},"allocation_usd":74}]
+
+unallocated_budget_usd:
+21
+
+decision_metrics_json:
+[{"ad_variant_id":"ad_22","scope":{"scope_id":"scope_88"},"spend_usd":72.0,"qualifying_outcomes":19,"primary":{"name":"cost_per_outcome","unit":"USD","value":3.79,"status":"confirmed"},"secondary":{"name":"gift_claim_rejection_rate","unit":"percent","value":null,"status":"pending","limit":11.0,
